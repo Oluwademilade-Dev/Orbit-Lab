@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body class="home-page">
     <main class="shell home-shell">
@@ -25,9 +25,40 @@
           <p class="eyebrow">A VISUAL GUIDE TO THINKING IN CODE</p>
           <h1 id="home-title">Learn <em>Algoritm</em><br />and Data structures</h1>
           <p class="home-subheading">An interactive guide, that makes complex topics simple</p>
+          <p class="access-note"><span class="access-check" aria-hidden="true">+</span>No login or sign-up required</p>
           <div class="home-prompt">
             <span class="prompt-line" aria-hidden="true"></span>
             <h2>What do you want to learn?</h2>
+          </div>
+          <div class="topic-grid" aria-label="Learning topics">
+            <article class="topic-card">
+              <div class="topic-art art-arrays" aria-hidden="true"><span>[ 04, 12, 19 ]</span><i></i></div>
+              <div class="topic-info"><span>01 / FOUNDATIONS</span><h3>Arrays</h3></div>
+            </article>
+            <a class="topic-card" href="sorting.html" aria-label="Learn sorting algorithms">
+              <div class="topic-art art-sorting" aria-hidden="true"><span class="sort-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="topic-info"><span>02 / ALGORITHMS</span><h3>Sorting algorithms</h3></div>
+            </a>
+            <article class="topic-card">
+              <div class="topic-art art-linked" aria-hidden="true"><span class="node-chain"><i></i><b></b><i></i><b></b><i></i></span></div>
+              <div class="topic-info"><span>03 / STRUCTURES</span><h3>Linked list</h3></div>
+            </article>
+            <article class="topic-card">
+              <div class="topic-art art-heap" aria-hidden="true"><span class="tree-graphic"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="topic-info"><span>04 / STRUCTURES</span><h3>Binary heap</h3></div>
+            </article>
+            <article class="topic-card">
+              <div class="topic-art art-search-tree" aria-hidden="true"><span class="tree-graphic"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="topic-info"><span>05 / STRUCTURES</span><h3>Binary search tree</h3></div>
+            </article>
+            <article class="topic-card">
+              <div class="topic-art art-graphs" aria-hidden="true"><span class="graph-graphic"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="topic-info"><span>06 / STRUCTURES</span><h3>Graphs</h3></div>
+            </article>
+            <article class="topic-card">
+              <div class="topic-art art-traversal" aria-hidden="true"><span class="graph-graphic"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="topic-info"><span>07 / ALGORITHMS</span><h3>Graph traversal</h3></div>
+            </article>
           </div>
         </div>
         <div class="home-orbit" aria-hidden="true">
@@ -40,7 +71,7 @@
         </div>
       </section>
 
-      <footer class="footer"><span>ORBIT/LAB</span><span>ALGORITHMS + DATA STRUCTURES</span><span>BUILDING A CLEARER WAY IN</span></footer>
+      <footer class="footer"><span>ORBIT/LAB</span><span>ALGORITHMS + DATA STRUCTURES</span><span>DESIGNING A CLEARER WAY FORWARD</span></footer>
     </main>
     <script src="home.js"></script>
   </body>
