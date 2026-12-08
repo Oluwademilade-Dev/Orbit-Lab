@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101513" />
+    <title>Arrays - Orbit Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Orbit Lab home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ORBIT<span class="brand-muted">/LAB</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span> FOUNDATIONS / ARRAYS</div>
+      </header>
+
+      <section class="intro" aria-labelledby="arrays-title">
+        <p class="eyebrow">FOUNDATIONS / ARRAYS</p>
+        <h1 id="arrays-title">Values in<br /><em>order.</em></h1>
+        <p class="intro-copy">Explore how arrays organize values, how indexes find them, and how the values are arranged in memory.</p>
+      </section>
+
+      <section class="workspace" aria-label="Array definition and indexing">
+        <div class="visualizer-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">VISUAL REPRESENTATION / INDEXED VIEW</p>
+              <h2>Each value has an index</h2>
+            </div>
+          </div>
+          <figure class="array-figure">
+            <div class="array-label-row" aria-hidden="true">
+              <span>INDEX</span>
+              <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+            </div>
+            <div class="array-value-row" role="group" aria-label="Select an array value to see its index">
+              <span class="array-row-label">VALUE</span>
+              <button class="array-value" type="button" data-index="0" aria-pressed="false">12</button>
+              <button class="array-value" type="button" data-index="1" aria-pressed="false">24</button>
+              <button class="array-value" type="button" data-index="2" aria-pressed="false">31</button>
+              <button class="array-value is-selected" type="button" data-index="3" aria-pressed="true">48</button>
+              <button class="array-value" type="button" data-index="4" aria-pressed="false">56</button>
+            </div>
+            <output class="array-selection" id="arraySelection" aria-live="polite">values[3] → 48</output>
+            <figcaption>Select a value. Its index identifies its position, starting from 0.</figcaption>
+          </figure>
+        </div>
+
+        <aside class="control-panel array-notes">
+          <section class="array-note-block" aria-labelledby="definition-title">
+            <p class="eyebrow">DEFINITION</p>
+            <h2 id="definition-title">What is an array?</h2>
+            <p>An array is an ordered collection of values. Each value has a position, called an index, so a program can access it directly.</p>
+          </section>
+          <section class="array-note-block" aria-labelledby="indexing-title">
+            <p class="eyebrow">INDEXING</p>
+            <h2 id="indexing-title">Find a value by position</h2>
+            <p>Indexes usually begin at 0. Select a value in the diagram to see how its index retrieves it from the array.</p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="details array-details" aria-label="Array storage and memory representation">
+        <article class="detail-card">
+          <p class="eyebrow">STORAGE / MEMORY VIEW</p>
+          <h2>Values occupy neighboring slots</h2>
+          <p>In the traditional array model, each value sits in the next memory slot. Starting at the first slot, index 3 means move three slots forward to reach 48.</p>
+          <figure class="memory-figure">
+            <div class="memory-address-row" aria-hidden="true">
+              <span>ADDRESS</span><span>100</span><span>104</span><span>108</span><span>112</span><span>116</span>
+            </div>
+            <div class="memory-slot-row" aria-label="Five neighboring memory slots containing 12, 24, 31, 48, and 56">
+              <span class="array-row-label">SLOT</span>
+              <span>12</span><span>24</span><span>31</span><span class="is-selected">48</span><span>56</span>
+            </div>
+            <figcaption>Here, index 3 is at address 112. Addresses are illustrative; real spacing depends on the language and value type.</figcaption>
+          </figure>
+        </article>
+
+        <article class="detail-card array-notation-card">
+          <p class="eyebrow">VISUAL REPRESENTATION / ARRAY NOTATION</p>
+          <h2>Written in one line</h2>
+          <p>Brackets show the values in their sequence.</p>
+          <pre class="array-notation"><code>[12, 24, 31, 48, 56]</code></pre>
+          <p class="array-index-note"><span class="hint-key">INDEX 3</span><strong>48</strong></p>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>ORBIT/LAB</span>
+        <span>FOUNDATIONS / ARRAYS</span>
+        <span><a href="index.html">BACK TO TOPICS</a></span>
+      </footer>
+    </main>
+    <script src="arrays.js?v=1"></script>
+  </body>
+</html>
