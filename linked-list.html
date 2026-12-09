@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101513" />
+    <title>Linked lists - Orbit Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=8" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Orbit Lab home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ORBIT<span class="brand-muted">/LAB</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span> STRUCTURES / LINKED LISTS</div>
+      </header>
+
+      <section class="intro" aria-labelledby="linked-list-title">
+        <p class="eyebrow">DATA STRUCTURES / LINKED LISTS</p>
+        <h1>Follow the<br /><em>link.</em></h1>
+        <p class="intro-copy">A linked list stores values in connected nodes. Follow each link to move through the sequence.</p>
+      </section>
+
+      <section class="workspace linked-workspace" aria-label="Interactive singly linked list diagram">
+        <div class="visualizer-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">INTERACTIVE DIAGRAM / SINGLY LINKED LIST</p>
+              <h2>Follow each node's next link</h2>
+            </div>
+            <div class="metric"><span id="nodePosition">1</span><small>OF 4</small></div>
+          </div>
+
+          <figure class="linked-figure">
+            <div class="linked-chain" role="group" aria-label="Linked list with four nodes">
+              <div class="linked-item">
+                <span class="linked-index">HEAD</span>
+                <button class="linked-node is-current" type="button" data-node="0" aria-label="Node 1, value 12, current node" aria-pressed="true"><span>12</span><small>next</small></button>
+              </div>
+              <span class="linked-arrow is-active" data-link="0" aria-hidden="true">→</span>
+              <div class="linked-item">
+                <span class="linked-index">NODE 2</span>
+                <button class="linked-node" type="button" data-node="1" aria-label="Node 2, value 24" aria-pressed="false"><span>24</span><small>next</small></button>
+              </div>
+              <span class="linked-arrow" data-link="1" aria-hidden="true">→</span>
+              <div class="linked-item">
+                <span class="linked-index">NODE 3</span>
+                <button class="linked-node" type="button" data-node="2" aria-label="Node 3, value 31" aria-pressed="false"><span>31</span><small>next</small></button>
+              </div>
+              <span class="linked-arrow" data-link="2" aria-hidden="true">→</span>
+              <div class="linked-item">
+                <span class="linked-index">NODE 4</span>
+                <button class="linked-node" type="button" data-node="3" aria-label="Node 4, value 48" aria-pressed="false"><span>48</span><small>next</small></button>
+              </div>
+              <span class="linked-arrow linked-null-arrow" data-link="3" aria-hidden="true">→</span>
+              <div class="linked-null" aria-label="End of list, null">NULL</div>
+            </div>
+            <figcaption>Each node stores a value and a link to the next node. The last node points to null.</figcaption>
+          </figure>
+
+          <div class="linked-controls">
+            <p id="traversalStatus" aria-live="polite">Head points to 12. Select “Next node” to follow its link.</p>
+            <div class="linked-actions">
+              <button class="button button-primary" id="nextNode" type="button">Next node</button>
+              <button class="button button-secondary" id="resetTraversal" type="button">Start at head</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="control-panel linked-definition">
+          <p class="eyebrow">DEFINITION</p>
+          <h2>What is a linked list?</h2>
+          <p>A linked list is a sequence of nodes. Each node contains a value and a link to another node. In a singly linked list, each node points only forward.</p>
+          <div class="linked-key" aria-label="Diagram key">
+            <span><i class="linked-key-value"></i><span><strong>Value</strong><small>The data stored in this node.</small></span></span>
+            <span><i class="linked-key-link"></i><span><strong>Next link</strong><small>Points to the following node. The final link points to null.</small></span></span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="details linked-details" aria-label="Linked list complexity and code examples">
+        <article class="detail-card complexity-card">
+          <p class="eyebrow">TIME + SPACE COMPLEXITY</p>
+          <h2>Cost depends on where you work</h2>
+          <div class="complexity-table" role="table" aria-label="Linked list operation complexity">
+            <div class="complexity-row complexity-heading" role="row"><span role="columnheader">OPERATION</span><span role="columnheader">TIME</span><span role="columnheader">WHY</span></div>
+            <div class="complexity-row" role="row"><span role="cell">Traverse / find by position</span><strong role="cell">O(n)</strong><span role="cell">Follow links from the head</span></div>
+            <div class="complexity-row" role="row"><span role="cell">Insert / remove at head</span><strong role="cell">O(1)</strong><span role="cell">Change the head link</span></div>
+            <div class="complexity-row" role="row"><span role="cell">Insert / remove elsewhere</span><strong role="cell">O(n)</strong><span role="cell">First find the position</span></div>
+          </div>
+          <div class="linked-space"><span>SPACE</span><strong>O(n)</strong><p>n nodes store n values. Each node also uses space for its link.</p></div>
+        </article>
+
+        <article class="detail-card code-card">
+          <div class="code-heading">
+            <div>
+              <p class="eyebrow">READ ONLY / EXAMPLE IMPLEMENTATION</p>
+              <h2>Build a simple list</h2>
+            </div>
+            <div class="language-picker">
+              <label for="language">LANGUAGE</label>
+              <select id="language">
+                <option value="python" selected>Python</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+              </select>
+            </div>
+          </div>
+          <pre class="linked-code" aria-label="Read-only linked list code example"><code id="codeExample"><span class="syntax-keyword">class</span> <span class="syntax-type">Node</span>:
+    <span class="syntax-keyword">def</span> <span class="syntax-function">__init__</span>(self, value):
+        self.value = value
+        self.next = <span class="syntax-constant">None</span>
+
+<span class="syntax-keyword">class</span> <span class="syntax-type">LinkedList</span>:
+    <span class="syntax-keyword">def</span> <span class="syntax-function">__init__</span>(self):
+        self.head = <span class="syntax-constant">None</span>
+
+    <span class="syntax-keyword">def</span> <span class="syntax-function">append</span>(self, value):
+        node = Node(value)
+        <span class="syntax-keyword">if</span> self.head <span class="syntax-keyword">is</span> <span class="syntax-constant">None</span>:
+            self.head = node
+            <span class="syntax-keyword">return</span>
+
+        current = self.head
+        <span class="syntax-keyword">while</span> current.next <span class="syntax-keyword">is not</span> <span class="syntax-constant">None</span>:
+            current = current.next
+        current.next = node</code></pre>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>ORBIT/LAB</span>
+        <span>DATA STRUCTURES / LINKED LISTS</span>
+        <span><a href="index.html">BACK TO TOPICS</a></span>
+      </footer>
+    </main>
+    <script src="linked-list.js?v=4"></script>
+  </body>
+</html>
